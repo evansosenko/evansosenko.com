@@ -4,7 +4,7 @@ hugo = "0.172.4"
 
 [tasks.ci]
 description = "Run CI checks"
-run = "biome ci"
+run = "biome ci --error-on-warnings"
 
 [tasks.update-baseplate]
 description = "Update Hugo Baseplate"
