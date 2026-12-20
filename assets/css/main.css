@@ -99,6 +99,11 @@ h6 {
   margin-bottom: 0.5rem;
 }
 
+dialog article.email > p {
+  margin: 0 1rem;
+  overflow-wrap: anywhere;
+}
+
 .cv-entry > p:last-child {
   margin-bottom: 0;
 }
@@ -175,8 +180,7 @@ figure {
   margin-right: clamp(0rem, calc(4vw - 1rem), 0.8rem);
 }
 
-.site-title a,
-.site-title a:is(:hover, :active, :focus) {
+.site-title a {
   text-decoration: none;
 }
 
@@ -187,6 +191,10 @@ dialog article.email > a {
 .article-grid > article > header > a {
   margin-top: auto;
   display: block;
+}
+
+.site-title a:is(:hover, :active, :focus) {
+  text-decoration: none;
 }
 
 .site-nav li.active a {
@@ -280,9 +288,4 @@ dialog article.email {
   display: flex;
   align-items: center;
   width: auto;
-}
-
-dialog article.email > p {
-  margin: 0 1rem;
-  overflow-wrap: anywhere;
 }
