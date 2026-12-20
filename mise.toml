@@ -1,5 +1,5 @@
 [tools]
-biome = "2.5.12"
+biome = "2.6.11"
 hugo = "0.172.4"
 
 [tasks.ci]
