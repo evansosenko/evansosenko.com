@@ -1,6 +1,6 @@
 [tools]
 biome = "2.5.12"
-hugo = "0.165.0"
+hugo = "0.172.4"
 
 [tasks.ci]
 description = "Run CI checks"
@@ -12,7 +12,7 @@ run = "hugo mod get github.com/razor-x/hugo-baseplate@latest && hugo mod vendor"
 
 [tasks.build]
 description = "Build the site"
-run = "hugo build"
+run = "hugo build --panicOnWarning"
 
 [tasks.dev]
 description = "Run the development server"
