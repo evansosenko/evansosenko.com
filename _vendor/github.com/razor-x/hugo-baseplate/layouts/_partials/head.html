@@ -4,8 +4,9 @@
 <meta name="theme-color" content="{{ . }}">
 {{ end }}
 <link rel="canonical" href="{{ .Permalink }}" />
-<title>{{ with .Params.Title }}{{ . }} | {{ end }}{{ site.Title }}</title>
-<meta name="description" content="{{ .Description }}">
-<meta property="og:locale" content="{{ site.Language.Locale | default "en-US" }}"/>
+<title>{{ if and .Title (ne .Title site.Title) }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+{{ with .Description | default site.Params.description }}
+<meta name="description" content="{{ . }}">
+{{ end }}
 {{ template "_internal/opengraph.html" . }}
 {{ template "_internal/twitter_cards.html" . }}

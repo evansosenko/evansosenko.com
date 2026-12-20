@@ -8,13 +8,11 @@ disableKinds:
   - term
 params:
   author: Evan Sosenko
-  languageDir: ltr
   mainClass: container
   images:
     - avatar.png
   remoteCss:
     - https://cdnjs.cloudflare.com/ajax/libs/picocss/2.1.1/pico.classless.min.css
-  remoteJs: []
   css:
     - css/theme.css
     - css/fontawesome.css

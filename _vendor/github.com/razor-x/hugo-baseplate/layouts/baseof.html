@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale | default "en-US" }}"
-  dir="{{ site.Params.languageDir | default "ltr"}}">
+  dir="{{ site.Language.Direction | default "ltr" }}">
   <head>
     {{ partial "head.html" . }}
     {{ if templates.Exists "_partials/head-extra.html" }}
@@ -8,11 +8,7 @@
     {{ end }}
     {{ partial "assets.html" . }}
   </head>
-  <body
-    {{ if .Page.Params.classes }}
-      class="{{ delimit .Page.Params.classes " " }}"
-    {{ end  }}
-  >
+  <body{{ with .Params.classes }} class="{{ delimit . " " }}"{{ end }}>
     {{ if templates.Exists "_partials/header.html" }}
       {{ partial "header.html" . }}
     {{ end }}

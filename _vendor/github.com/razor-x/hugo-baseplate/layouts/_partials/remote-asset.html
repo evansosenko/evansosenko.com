@@ -19,12 +19,16 @@
 {{ if not $dev }}
   {{ $asset = resources.Fingerprint $asset }}
 {{ else }}
-  {{ $target := path.Base $url }}
+  {{ $source := urls.Parse $url }}
+  {{ $target := path.Join $source.Host $source.Path }}
+  {{ if $source.RawQuery }}
+    {{ $target = path.Join (path.Dir $target) (path.Base $asset.Name) }}
+  {{ end }}
   {{ $content := $asset.Content }}
   {{ range findRE `sourceMappingURL=[^\s*]+` $content 1 }}
     {{ $reference := strings.TrimPrefix "sourceMappingURL=" . }}
     {{ if not (strings.HasPrefix $reference "data:") }}
-      {{ $mapUrl := (urls.Parse $url).ResolveReference (urls.Parse $reference) }}
+      {{ $mapUrl := $source.ResolveReference (urls.Parse $reference) }}
       {{ with resources.GetRemote $mapUrl.String }}
         {{ $map := resources.FromString (printf "%s.map" $target) .Content }}
         {{ $content = replace $content (printf "sourceMappingURL=%s" $reference) (printf "sourceMappingURL=%s" $map.RelPermalink) }}
@@ -47,10 +51,4 @@
     {{ if not $dev }}integrity="{{ $asset.Data.Integrity }}"{{ end }}
     crossorigin="anonymous">
   </script>
-{{ end }}
-
-{{ if $dev }}
-  {{ if strings.HasSuffix $asset.RelPermalink ".map" }}
-    {{ $asset.Publish }}
-  {{ end }}
 {{ end }}

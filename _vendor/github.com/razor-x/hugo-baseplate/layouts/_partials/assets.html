@@ -1,0 +1,28 @@
+{{ $dev := hugo.IsServer }}
+
+{{ range slice "img/favicon.svg" "img/favicon.png" }}
+  {{ with $asset := resources.Get . }}
+    {{ if not $dev }}
+      {{ $asset = resources.Fingerprint $asset }}
+    {{ end }}
+    <link rel="icon" type="{{ $asset.MediaType.Type }}"
+      {{ if not $dev }}integrity="{{ $asset.Data.Integrity }}"{{ end }}
+      href="{{ $asset.RelPermalink }}">
+  {{ end }}
+{{ end }}
+
+{{ range site.Params.remoteCss }}
+  {{ partial "remote-asset.html" . }}
+{{ end }}
+
+{{ range site.Params.css}}
+  {{ partial "local-asset.html" . }}
+{{ end }}
+
+{{ range site.Params.remoteJs }}
+  {{ partial "remote-asset.html" . }}
+{{ end }}
+
+{{ range site.Params.js }}
+  {{ partial "local-asset.html" . }}
+{{ end }}
