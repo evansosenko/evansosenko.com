@@ -12,9 +12,9 @@ projects:
     description: CLI tool for installing static configuration or dotfiles.
     url: https://github.com/razor-x/config-curator
 
-  - title: Configuration as Code
-    description: Arch Linux, dotfiles, ZSH, Neovim, etc.
-    url: https://github.com/rxrc
+  - title: Dotfiles
+    description: Arch Linux dotfiles, fish, Neovim, etc.
+    url: https://github.com/razor-x/dotfiles
 
   - title: Make New Project Skeletons
     description: Tested project skeletons to instantly bootstrap and reliably maintain your next project.
@@ -27,6 +27,18 @@ projects:
   - title: Blobpack
     description: Packaging Benthos configs for AWS Lambda was too exciting, now it's acceptably boring.
     url: https://github.com/razor-x/blobpack
+
+  - title: delve.fish
+    description: I am Delver. I know how format, lint, fix, check, compile, run all the code.
+    url: https://github.com/razor-x/delve.fish
+
+  - title: Landlubber
+    description: TypeScript example runner.
+    url: https://github.com/razor-x/landlubber
+
+  - title: Hugo Baseplate
+    description: Build your own Hugo theme without starting from scratch.
+    url: https://github.com/razor-x/hugo-baseplate
 
   - title: Lambda@Edge Immutable Web App
     description: Deploys an immutable single page web app to AWS with Serverless.
